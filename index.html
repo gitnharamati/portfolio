@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nir Haramati</title>
+<meta name="description" content="Nir Haramati, programmer and software systems designer, now completing an MSc in Computational Sciences.">
+<meta name="theme-color" content="#ff9ec4">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="ticket pink" id="top">
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="intro">
+    <h1>Nir Haramati</h1>
+    <p class="role">Programmer and software systems designer, now completing an MSc in Computational Sciences.</p>
+  </div>
+
+  <section class="cloakroom" aria-labelledby="demo-title">
+    <div class="demo-head">
+      <h2 id="demo-title">Eight files are on the rail. Some are copies.</h2>
+      <p>This is how my Duplicate Finder thinks: same contents, same number. Names don’t count. Example files, nothing on your computer is read.</p>
+    </div>
+    <ul class="rail" id="rail" aria-label="Example files"></ul>
+    <div class="counter">
+      <button type="button" id="action">Find duplicates</button>
+      <fieldset>
+        <legend>Keep the</legend>
+        <label><input type="radio" name="keep" value="oldest" checked><span>oldest</span></label>
+        <label><input type="radio" name="keep" value="newest"><span>newest</span></label>
+        <label><input type="radio" name="keep" value="shortest"><span>shortest path</span></label>
+      </fieldset>
+      <p id="status" role="status"></p>
+    </div>
+    <div class="tray">
+      <h3>dups folder</h3>
+      <ul id="tray" aria-label="Files in the dups folder"></ul>
+    </div>
+    <noscript><p>The rail needs JavaScript. <a href="#work">Read about Duplicate Finder instead.</a></p></noscript>
+  </section>
+</header>
+
+<main>
+  <section class="ticket yellow" id="work" aria-labelledby="work-title">
+    <div class="stub"><h2 id="work-title">Work</h2></div>
+    <div class="coupon">
+
+      <!-- PROJECT: copy this whole <article> to add another one -->
+      <article>
+        <h3>Duplicate Finder</h3>
+        <p class="lead">Finds files with identical contents, keeps one, and moves, hard-links or deletes the rest.</p>
+        <p>It runs from the command line or as a page in your browser, on Windows or Linux. It’s written in Python and needs nothing beyond Python itself.</p>
+
+        <h4>How it decides two files are the same</h4>
+        <ol>
+          <li><b>Size.</b> Files of different sizes can’t match, so those drop out without being opened.</li>
+          <li><b>First 64 KB.</b> A quick fingerprint of the opening of each file that’s left.</li>
+          <li><b>Every byte.</b> A full SHA-256 of whatever still matches. Only then is it called a duplicate.</li>
+        </ol>
+
+        <h4>What stops it losing your files</h4>
+        <ul class="plain">
+          <li>The web page refuses to remove every copy in a set.</li>
+          <li>It also skips any file that changed after the scan.</li>
+          <li>Moves and hard links are saved in a history you can undo. Deletions can’t be undone.</li>
+        </ul>
+
+        <h4>Try it</h4>
+        <pre tabindex="0" aria-label="Example commands"><code>python dedup.py D:\Photos E:\Backup --dry-run   <i># only list them</i>
+python dedup.py D:\Photos E:\Backup             <i># keep the oldest, move the rest</i>
+python dedup.py --restore                       <i># put everything back</i></code></pre>
+        <p><a href="https://github.com/gitnharamati/dedup"><b>See the code on GitHub</b></a></p>
+      </article>
+
+      <article>
+        <h3>Email-to-Blogger</h3>
+        <p class="lead">Turns article links I save in Gmail into draft posts for my blog, <a href="https://democracyastray.blogspot.com/">Democracy gone Astray</a>.</p>
+        <p>I file an email under a Gmail label. The app follows its link, pulls out the article, and saves a draft in Blogger for me to review. It’s written in Python.</p>
+
+        <h4>What it does when something goes wrong</h4>
+        <ul class="plain">
+          <li>If an article can’t be read, because of a dead link or a paywall for example, its email moves to a separate label so I can see it.</li>
+          <li>If Blogger refuses a post, the email stays where it is and is tried again on the next run.</li>
+          <li>A separate check finds older posts whose pictures or links have stopped working.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Image Library</h3>
+        <p class="lead">A website for keeping your pictures in private albums and dated diaries.</p>
+        <p>An album can be placed on a day in a diary, and the diary opens as a month calendar with each album’s cover on its date. It’s built with Django, on an image app I wrote to be reused in other sites.</p>
+
+        <h4>How it treats your pictures</h4>
+        <ul class="plain">
+          <li>Only the person who uploaded an image can open it. Anyone else gets “not found”.</li>
+          <li>Location and other hidden camera data are removed on upload.</li>
+          <li>Every file is opened and checked as a real image, whatever its name says.</li>
+          <li>You get a message for each file: saved, reduced to fit, already in your library, or refused and why.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="ticket blue" id="about" aria-labelledby="about-title">
+    <div class="stub"><h2 id="about-title">About</h2></div>
+    <div class="coupon">
+      <p class="lead">I’ve been a programmer and software systems designer for nearly three decades. Now I’m a student again, finishing an MSc in Computational Sciences.</p>
+      <p>I’m also considering a PhD on ethical AI, looking at its philosophical, legal and engineering sides. That’s still at an early stage.</p>
+      <p>There’s more on my studies, along with my blog, on <a href="https://gitnharamati.github.io/">my main site</a>.</p>
+    </div>
+  </section>
+
+  <section class="ticket green" id="contact" aria-labelledby="contact-title">
+    <div class="stub"><h2 id="contact-title">Contact</h2></div>
+    <div class="coupon">
+      <p class="address"><a href="mailto:nir.haramati@gmail.com">nir.haramati@gmail.com</a></p>
+      <p class="back"><a href="#top">Back to the rail</a></p>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
